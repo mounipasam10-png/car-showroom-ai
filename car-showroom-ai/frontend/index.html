@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoElite | Find Your Perfect Car</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --black: #0a0a0a;
+            --white: #f5f3ef;
+            --red: #e63329;
+            --dark-red: #b52820;
+            --gray: #1c1c1c;
+            --mid-gray: #2e2e2e;
+            --light-gray: #888;
+            --accent: #f0c040;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'DM Sans', sans-serif; background: var(--black); color: var(--white); overflow-x: hidden; }
+
+        /* NAVBAR */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 18px 60px;
+            background: rgba(10,10,10,0.92); backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+        .nav-logo { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 3px; }
+        .nav-logo span { color: var(--red); }
+        .nav-links { display: flex; gap: 36px; list-style: none; }
+        .nav-links a { color: var(--light-gray); text-decoration: none; font-size: 13px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; transition: color 0.2s; }
+        .nav-links a:hover { color: var(--white); }
+        .nav-links a.active { color: var(--red); }
+
+        /* HERO */
+        .hero {
+            height: 100vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: flex-start; padding: 0 60px;
+            position: relative; overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute; inset: 0;
+            background: radial-gradient(ellipse 70% 70% at 80% 50%, #1a0a08 0%, transparent 70%),
+                        radial-gradient(ellipse 40% 60% at 50% 80%, #0d0505 0%, transparent 60%);
+        }
+        .hero-grid {
+            position: absolute; inset: 0;
+            background-image: linear-gradient(rgba(230,51,41,0.04) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(230,51,41,0.04) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+        .hero-badge { font-family: 'Space Mono', monospace; font-size: 11px; color: var(--red); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 20px; opacity: 0; animation: fadeUp 0.6s 0.2s forwards; }
+        .hero h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(72px, 10vw, 140px); line-height: 0.9; opacity: 0; animation: fadeUp 0.7s 0.4s forwards; }
+        .hero h1 .line-red { color: var(--red); display: block; }
+        .hero p { font-size: 18px; color: var(--light-gray); margin-top: 28px; max-width: 480px; line-height: 1.6; opacity: 0; animation: fadeUp 0.7s 0.6s forwards; }
+        .hero-cta { display: flex; gap: 16px; margin-top: 48px; opacity: 0; animation: fadeUp 0.7s 0.8s forwards; }
+        .btn-primary { background: var(--red); color: white; padding: 14px 36px; font-size: 13px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; text-decoration: none; border: none; cursor: pointer; transition: background 0.2s, transform 0.15s; display: inline-block; }
+        .btn-primary:hover { background: var(--dark-red); transform: translateY(-2px); }
+        .btn-outline { background: transparent; color: var(--white); padding: 14px 36px; font-size: 13px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; text-decoration: none; border: 1px solid rgba(255,255,255,0.2); cursor: pointer; transition: border-color 0.2s; display: inline-block; }
+        .btn-outline:hover { border-color: var(--white); }
+        .hero-stats { position: absolute; bottom: 60px; right: 60px; display: flex; gap: 48px; opacity: 0; animation: fadeUp 0.7s 1s forwards; }
+        .stat { text-align: right; }
+        .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 42px; line-height: 1; }
+        .stat-num span { color: var(--red); }
+        .stat-label { font-size: 11px; color: var(--light-gray); letter-spacing: 2px; text-transform: uppercase; margin-top: 4px; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* COMMON */
+        section { padding: 100px 60px; }
+        .section-label { font-family: 'Space Mono', monospace; font-size: 11px; color: var(--red); letter-spacing: 4px; text-transform: uppercase; margin-bottom: 16px; }
+        .section-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(40px, 5vw, 72px); line-height: 1; margin-bottom: 24px; }
+
+        /* CARS */
+        #cars { background: var(--gray); }
+        .cars-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 60px; }
+        .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+        .filter-btn { padding: 8px 20px; font-size: 12px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; border: 1px solid rgba(255,255,255,0.15); background: transparent; color: var(--light-gray); cursor: pointer; transition: all 0.2s; }
+        .filter-btn:hover, .filter-btn.active { background: var(--red); border-color: var(--red); color: white; }
+        .cars-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+
+        /* CAR CARD WITH 360 */
+        .car-card { background: var(--mid-gray); border-radius: 4px; overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; cursor: pointer; }
+        .car-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(230,51,41,0.15); }
+
+        /* 360 VIEWER */
+        .car-viewer {
+            position: relative; background: #111;
+            height: 200px; overflow: hidden; user-select: none;
+        }
+        .car-viewer-inner {
+            width: 100%; height: 100%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 80px; transition: opacity 0.15s;
+        }
+        .car-view-label {
+            position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+            font-family: 'Space Mono', monospace; font-size: 9px; color: rgba(255,255,255,0.4);
+            letter-spacing: 2px; text-transform: uppercase;
+        }
+        .car-view-dots {
+            position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%);
+            display: flex; gap: 5px;
+        }
+        .view-dot { width: 5px; height: 5px; border-radius: 50%; background: rgba(255,255,255,0.2); transition: background 0.2s; }
+        .view-dot.active { background: var(--red); }
+        .viewer-btn {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.1);
+            color: white; width: 30px; height: 30px; border-radius: 50%;
+            cursor: pointer; font-size: 12px; display: flex; align-items: center; justify-content: center;
+            transition: background 0.2s; z-index: 2;
+        }
+        .viewer-btn:hover { background: var(--red); }
+        .viewer-btn.left { left: 10px; }
+        .viewer-btn.right { right: 10px; }
+        .rotate-hint {
+            position: absolute; top: 8px; right: 8px;
+            font-family: 'Space Mono', monospace; font-size: 8px;
+            color: rgba(255,255,255,0.3); letter-spacing: 1px;
+        }
+        .view-badge {
+            position: absolute; top: 8px; left: 8px;
+            background: var(--red); color: white;
+            font-family: 'Space Mono', monospace; font-size: 8px;
+            padding: 3px 7px; letter-spacing: 1px; text-transform: uppercase;
+        }
+
+        .car-info { padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 12px; }
+        .car-card-type { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--red); letter-spacing: 2px; text-transform: uppercase; }
+        .car-card-name { font-family: 'Bebas Neue', sans-serif; font-size: 26px; letter-spacing: 1px; }
+        .car-card-details { display: flex; gap: 8px; flex-wrap: wrap; }
+        .car-tag { font-size: 11px; color: var(--light-gray); background: rgba(255,255,255,0.06); padding: 4px 10px; }
+        .car-card-price { font-family: 'Bebas Neue', sans-serif; font-size: 28px; color: var(--accent); }
+
+        /* CHATBOT */
+        #chatbot { background: var(--black); }
+        .chat-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+        .chat-intro p { color: var(--light-gray); font-size: 16px; line-height: 1.8; margin-bottom: 32px; }
+        .feature-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+        .feature-list li { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--light-gray); }
+        .feature-list li::before { content: '→'; color: var(--red); font-family: 'Space Mono', monospace; font-size: 12px; }
+
+        .chat-box { background: var(--gray); border: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; height: 600px; border-radius: 4px; overflow: hidden; }
+        .chat-header { padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; gap: 12px; }
+        .chat-avatar { width: 36px; height: 36px; background: var(--red); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+        .chat-header-info { display: flex; flex-direction: column; }
+        .chat-agent-name { font-size: 13px; font-weight: 600; color: var(--white); }
+        .chat-status { display: flex; align-items: center; gap: 5px; }
+        .chat-dot { width: 6px; height: 6px; border-radius: 50%; background: #2ecc71; animation: pulse 2s infinite; }
+        @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
+        .chat-status-text { font-family: 'Space Mono', monospace; font-size: 9px; color: #2ecc71; letter-spacing: 1px; }
+
+        .chat-messages { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 16px; scrollbar-width: thin; scrollbar-color: var(--mid-gray) transparent; }
+        .msg-row { display: flex; gap: 10px; align-items: flex-end; }
+        .msg-row.user { flex-direction: row-reverse; }
+        .msg-avatar { width: 28px; height: 28px; border-radius: 50%; background: var(--red); display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; }
+        .msg-avatar.user-av { background: #333; }
+        .msg { max-width: 78%; padding: 12px 16px; font-size: 14px; line-height: 1.6; animation: fadeUp 0.3s ease; border-radius: 4px; }
+        .msg.user { background: var(--red); color: white; border-bottom-right-radius: 0; }
+        .msg.bot { background: var(--mid-gray); color: var(--white); border-bottom-left-radius: 0; border-left: 3px solid var(--red); }
+        .msg-time { font-size: 10px; color: var(--light-gray); margin-top: 4px; text-align: right; }
+
+        /* Quick reply chips */
+        .quick-replies { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 20px 12px; }
+        .chip { padding: 6px 14px; border: 1px solid rgba(230,51,41,0.4); color: var(--red); font-size: 12px; cursor: pointer; border-radius: 20px; transition: all 0.2s; background: transparent; white-space: nowrap; }
+        .chip:hover { background: var(--red); color: white; }
+
+        .chat-input-row { display: flex; border-top: 1px solid rgba(255,255,255,0.08); }
+        .chat-input { flex: 1; background: transparent; border: none; outline: none; padding: 16px 20px; color: var(--white); font-family: 'DM Sans', sans-serif; font-size: 14px; }
+        .chat-input::placeholder { color: var(--light-gray); }
+        .chat-send { background: var(--red); border: none; padding: 16px 24px; color: white; font-size: 16px; cursor: pointer; transition: background 0.2s; }
+        .chat-send:hover { background: var(--dark-red); }
+
+        /* Typing indicator */
+        .typing { display: flex; gap: 4px; padding: 14px 16px; background: var(--mid-gray); border-left: 3px solid var(--red); width: fit-content; border-radius: 4px; border-bottom-left-radius: 0; }
+        .typing span { width: 6px; height: 6px; background: var(--light-gray); border-radius: 50%; animation: bounce 1.2s infinite; }
+        .typing span:nth-child(2) { animation-delay: 0.2s; }
+        .typing span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes bounce { 0%,60%,100%{transform:translateY(0);} 30%{transform:translateY(-6px);} }
+
+        /* ABOUT */
+        #about { background: var(--gray); }
+        .about-layout { display: grid; grid-template-columns: 1fr 1.6fr; gap: 80px; align-items: start; }
+        .dev-card { background: var(--mid-gray); padding: 40px; border-top: 4px solid var(--red); }
+        .dev-name { font-family: 'Bebas Neue', sans-serif; font-size: 36px; letter-spacing: 2px; margin-bottom: 4px; }
+        .dev-title { font-family: 'Space Mono', monospace; font-size: 11px; color: var(--red); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 28px; }
+        .dev-bio { font-size: 14px; color: var(--light-gray); line-height: 1.8; margin-bottom: 28px; }
+        .dev-contact { display: flex; flex-direction: column; gap: 10px; }
+        .dev-contact a { color: var(--light-gray); text-decoration: none; font-size: 13px; display: flex; align-items: center; gap: 10px; transition: color 0.2s; }
+        .dev-contact a:hover { color: var(--white); }
+        .dev-contact a .ic { color: var(--red); font-style: normal; font-weight: 700; width: 18px; }
+        .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+        .skill-block { background: var(--mid-gray); padding: 24px; }
+        .skill-block-title { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--red); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px; }
+        .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+        .skill-tag { font-size: 11px; color: var(--light-gray); background: rgba(255,255,255,0.06); padding: 4px 10px; }
+        .exp-item { padding: 24px 0; border-bottom: 1px solid rgba(255,255,255,0.07); }
+        .exp-item:first-child { border-top: 1px solid rgba(255,255,255,0.07); }
+        .exp-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+        .exp-company { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 1px; }
+        .exp-date { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--red); letter-spacing: 1.5px; }
+        .exp-role { font-size: 13px; color: var(--light-gray); font-weight: 500; margin-bottom: 8px; }
+        .exp-desc { font-size: 13px; color: #666; line-height: 1.7; }
+        .certs { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+        .cert-badge { padding: 10px 20px; border: 1px solid rgba(240,192,64,0.3); color: var(--accent); font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; }
+
+        /* CONTACT */
+        #contact { background: var(--black); }
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+        .contact-info p { font-size: 16px; color: var(--light-gray); line-height: 1.8; margin-bottom: 32px; }
+        .contact-details { display: flex; flex-direction: column; gap: 4px; }
+        .contact-item { display: flex; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.07); }
+        .contact-item-icon { width: 40px; height: 40px; background: var(--red); display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+        .contact-item-label { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--red); letter-spacing: 2px; text-transform: uppercase; display: block; margin-bottom: 4px; }
+        .contact-item-value { font-size: 14px; color: var(--white); }
+        .contact-form { display: flex; flex-direction: column; gap: 16px; }
+        .form-group { display: flex; flex-direction: column; gap: 8px; }
+        .form-label { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--light-gray); letter-spacing: 2px; text-transform: uppercase; }
+        .form-input { background: var(--gray); border: 1px solid rgba(255,255,255,0.1); padding: 14px 16px; color: var(--white); font-family: 'DM Sans', sans-serif; font-size: 14px; outline: none; transition: border-color 0.2s; }
+        .form-input:focus { border-color: var(--red); }
+        textarea.form-input { min-height: 120px; resize: vertical; }
+
+        /* FOOTER */
+        footer { background: var(--gray); border-top: 1px solid rgba(255,255,255,0.06); padding: 40px 60px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+        .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 3px; }
+        .footer-logo span { color: var(--red); }
+        .footer-copy { font-size: 12px; color: var(--light-gray); }
+        .footer-links { display: flex; gap: 24px; }
+        .footer-links a { font-size: 12px; color: var(--light-gray); text-decoration: none; transition: color 0.2s; }
+        .footer-links a:hover { color: var(--white); }
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-thumb { background: var(--red); }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="nav-logo">AUTO<span>ELITE</span></div>
+    <ul class="nav-links">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#cars">Cars</a></li>
+        <li><a href="#chatbot">AI Chat</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div style="position:relative; z-index:1;">
+        <div class="hero-badge">// AI-Powered Car Showroom</div>
+        <h1>Find Your<br><span class="line-red">Perfect</span>Drive</h1>
+        <p>Tell our AI assistant your budget, preferences, and lifestyle — get personalized car recommendations in seconds.</p>
+        <div class="hero-cta">
+            <a href="#chatbot" class="btn-primary">Talk to AI</a>
+            <a href="#cars" class="btn-outline">Browse Cars</a>
+        </div>
+    </div>
+    <div class="hero-stats">
+        <div class="stat"><div class="stat-num">25<span>+</span></div><div class="stat-label">Cars Available</div></div>
+        <div class="stat"><div class="stat-num">5<span>+</span></div><div class="stat-label">Car Types</div></div>
+        <div class="stat"><div class="stat-num">AI<span>↗</span></div><div class="stat-label">Powered Match</div></div>
+    </div>
+</section>
+
+<!-- CARS -->
+<section id="cars">
+    <div class="cars-header">
+        <div>
+            <div class="section-label">// Our Inventory</div>
+            <h2 class="section-title">Browse the Fleet</h2>
+        </div>
+        <div class="filter-bar">
+            <button class="filter-btn active" onclick="filterCars('all',this)">All</button>
+            <button class="filter-btn" onclick="filterCars('suv',this)">SUV</button>
+            <button class="filter-btn" onclick="filterCars('sedan',this)">Sedan</button>
+            <button class="filter-btn" onclick="filterCars('hatchback',this)">Hatchback</button>
+            <button class="filter-btn" onclick="filterCars('truck',this)">Truck</button>
+            <button class="filter-btn" onclick="filterCars('ev',this)">Electric</button>
+        </div>
+    </div>
+    <div class="cars-grid" id="carsGrid"></div>
+</section>
+
+<!-- CHATBOT -->
+<section id="chatbot">
+    <div class="chat-layout">
+        <div class="chat-intro">
+            <div class="section-label">// AI Sales Advisor</div>
+            <h2 class="section-title">Chat With Alex</h2>
+            <p>Alex is your personal car advisor. Have a real conversation — tell Alex about your lifestyle, family, budget, and preferences. Just like talking to a real salesperson!</p>
+            <ul class="feature-list">
+                <li>Talks naturally like a real human advisor</li>
+                <li>Understands your lifestyle and needs</li>
+                <li>Gives honest opinions and recommendations</li>
+                <li>Knows all 25+ cars in our inventory</li>
+                <li>Can help you book a test drive</li>
+            </ul>
+        </div>
+        <div class="chat-box">
+            <div class="chat-header">
+                <div class="chat-avatar">🧑</div>
+                <div class="chat-header-info">
+                    <div class="chat-agent-name">Alex — Car Advisor</div>
+                    <div class="chat-status">
+                        <div class="chat-dot"></div>
+                        <span class="chat-status-text">Online now</span>
+                    </div>
+                </div>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="msg-row">
+                    <div class="msg-avatar">🧑</div>
+                    <div>
+                        <div class="msg bot">Hey there! 👋 I'm Alex, your personal car advisor here at AutoElite. I'm here to help you find the perfect car — not just show you a list, but actually understand what you need.<br><br>So tell me, what brings you in today? Are you looking for something specific, or just exploring your options? 😊</div>
+                    </div>
+                </div>
+            </div>
+            <div class="quick-replies" id="quickReplies">
+                <button class="chip" onclick="chipClick(this)">Just browsing</button>
+                <button class="chip" onclick="chipClick(this)">Need a family car</button>
+                <button class="chip" onclick="chipClick(this)">Looking for an EV</button>
+                <button class="chip" onclick="chipClick(this)">Have a budget in mind</button>
+            </div>
+            <div class="chat-input-row">
+                <input class="chat-input" id="chatInput"
+                    placeholder="Type your message..."
+                    onkeydown="if(event.key==='Enter') sendMsg()">
+                <button class="chat-send" onclick="sendMsg()">&#10148;</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+    <div class="section-label">// Developer</div>
+    <h2 class="section-title" style="margin-bottom:60px;">Meet the Builder</h2>
+    <div class="about-layout">
+        <div>
+            <div class="dev-card">
+                <div class="dev-name">Mounika Pasam</div>
+                <div class="dev-title">AI Engineer</div>
+                <p class="dev-bio">AI Engineer with 2+ years of experience designing and building production-grade AI applications and LLM-powered systems across healthcare and enterprise environments. Proficient in Python, SQL, and JavaScript with deep expertise in RAG, NLP, and agentic AI workflows.</p>
+                <div class="dev-contact">
+                    <a href="mailto:mounipasam10@gmail.com"><i class="ic">✉</i> mounipasam10@gmail.com</a>
+                    <a href="tel:+12342826337"><i class="ic">☎</i> +1 (234) 282-6337</a>
+                    <a href="http://www.linkedin.com/in/mounika-pasam1021" target="_blank"><i class="ic">in</i> linkedin.com/in/mounika-pasam1021</a>
+                    <a href="https://github.com/mounipasam10-png" target="_blank"><i class="ic">⌥</i> github.com/mounipasam10-png</a>
+                </div>
+            </div>
+            <div class="dev-card" style="margin-top:2px; border-top-color:var(--accent);">
+                <div class="dev-title" style="color:var(--accent);">Education</div>
+                <div class="dev-name" style="font-size:22px;">M.S. Computer Science</div>
+                <div style="font-size:13px;color:var(--light-gray);margin-top:8px;">University of Central Missouri — Lee's Summit, MO</div>
+                <div style="font-family:'Space Mono',monospace;font-size:10px;color:var(--light-gray);margin-top:6px;letter-spacing:1px;">Aug 2023 – May 2025</div>
+            </div>
+            <div class="certs">
+                <div class="cert-badge">✓ AWS AI Practitioner</div>
+                <div class="cert-badge">✓ Azure Fundamentals</div>
+            </div>
+        </div>
+        <div>
+            <p style="font-size:15px;color:var(--light-gray);line-height:1.8;margin-bottom:36px;">Built this car showroom AI as a project demonstrating end-to-end AI application development — from FastAPI backend and conversational NLP logic to a modern frontend UI with 360° car viewer.</p>
+            <div class="skills-grid">
+                <div class="skill-block"><div class="skill-block-title">Languages</div><div class="skill-tags"><span class="skill-tag">Python</span><span class="skill-tag">SQL</span><span class="skill-tag">JavaScript</span><span class="skill-tag">C++</span></div></div>
+                <div class="skill-block"><div class="skill-block-title">AI / ML</div><div class="skill-tags"><span class="skill-tag">LLMs</span><span class="skill-tag">RAG</span><span class="skill-tag">NLP</span><span class="skill-tag">PyTorch</span><span class="skill-tag">LangChain</span></div></div>
+                <div class="skill-block"><div class="skill-block-title">Frameworks</div><div class="skill-tags"><span class="skill-tag">FastAPI</span><span class="skill-tag">LangGraph</span><span class="skill-tag">OpenAI API</span><span class="skill-tag">Anthropic API</span></div></div>
+                <div class="skill-block"><div class="skill-block-title">Cloud & DevOps</div><div class="skill-tags"><span class="skill-tag">AWS</span><span class="skill-tag">Azure</span><span class="skill-tag">Docker</span><span class="skill-tag">CI/CD</span><span class="skill-tag">FAISS</span></div></div>
+            </div>
+            <div style="margin-top:48px;">
+                <div class="section-label" style="margin-bottom:24px;">// Work Experience</div>
+                <div class="exp-item">
+                    <div class="exp-header"><div class="exp-company">Cigna</div><div class="exp-date">Jul 2025 – Present</div></div>
+                    <div class="exp-role">Software Engineer</div>
+                    <div class="exp-desc">Deployed LLM-powered applications using GPT-4 and AWS Bedrock for real-time clinical decision workflows, processing 3,000–5,000 daily queries. Designed agentic RAG pipelines with LangGraph, FAISS, and Pinecone, improving response relevance by 25%.</div>
+                </div>
+                <div class="exp-item">
+                    <div class="exp-header"><div class="exp-company">Hunama</div><div class="exp-date">Nov 2024 – May 2025</div></div>
+                    <div class="exp-role">Software Engineer</div>
+                    <div class="exp-desc">Built LLM-based summarization and text classification features using ChromaDB, reducing manual review effort by ~30%. Improved prompt templates and response consistency, reducing LLM failure rates by 25%.</div>
+                </div>
+                <div class="exp-item">
+                    <div class="exp-header"><div class="exp-company">Deloitte</div><div class="exp-date">May 2022 – Jun 2023</div></div>
+                    <div class="exp-role">Software Engineer</div>
+                    <div class="exp-desc">Developed NLP models for text classification and sentiment analysis using PyTorch, TensorFlow, and Hugging Face Transformers, improving accuracy by 15–20%. Deployed ML solutions across AWS, Azure, and GCP using Docker.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <div class="contact-grid">
+        <div class="contact-info">
+            <div class="section-label">// Get In Touch</div>
+            <h2 class="section-title">Let's Talk Cars</h2>
+            <p>Interested in a test drive, have questions about a specific model, or want to learn more? We're here to help.</p>
+            <div class="contact-details">
+                <div class="contact-item"><div class="contact-item-icon">📞</div><div><span class="contact-item-label">Phone</span><div class="contact-item-value">1-800-AUTO-ELITE</div></div></div>
+                <div class="contact-item"><div class="contact-item-icon">✉</div><div><span class="contact-item-label">Email</span><div class="contact-item-value">support@autoelite.com</div></div></div>
+                <div class="contact-item"><div class="contact-item-icon">📍</div><div><span class="contact-item-label">Showroom</span><div class="contact-item-value">123 Motor Drive, Kansas City, MO</div></div></div>
+            </div>
+        </div>
+        <form class="contact-form" onsubmit="handleForm(event)">
+            <div class="form-group"><label class="form-label">Your Name</label><input class="form-input" placeholder="John Smith" required></div>
+            <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email" placeholder="john@example.com" required></div>
+            <div class="form-group"><label class="form-label">Message</label><textarea class="form-input" placeholder="I'm interested in a test drive for..."></textarea></div>
+            <button type="submit" class="btn-primary" style="align-self:flex-start;">Send Message</button>
+        </form>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-logo">AUTO<span>ELITE</span></div>
+    <div class="footer-copy">© 2025 AutoElite · Built by Mounika Pasam · AI-Powered Car Showroom</div>
+    <div class="footer-links">
+        <a href="#home">Home</a><a href="#cars">Cars</a><a href="#chatbot">AI Chat</a><a href="#about">About</a>
+    </div>
+</footer>
+
+<script>
+// ═══════════════════════════════════════════
+// CAR DATABASE
+// ═══════════════════════════════════════════
+const CARS = [
+    { name:"Honda CR-V",           type:"SUV",       price:30000, fuel:"Petrol",   usage:"family, city",       emoji:"🚙", color:"#c0392b", views:["🚙","🔴🚙","🚙🔴","⬛🚙"] },
+    { name:"Toyota RAV4",          type:"SUV",       price:32000, fuel:"Hybrid",   usage:"family, long trips",  emoji:"🚗", color:"#2980b9", views:["🚗","🔵🚗","🚗🔵","⬛🚗"] },
+    { name:"Mazda CX-5",           type:"SUV",       price:28000, fuel:"Petrol",   usage:"city, family",        emoji:"🚘", color:"#8e44ad", views:["🚘","🟣🚘","🚘🟣","⬛🚘"] },
+    { name:"Hyundai Tucson",       type:"SUV",       price:27000, fuel:"Petrol",   usage:"city",                emoji:"🚗", color:"#16a085", views:["🚗","🟢🚗","🚗🟢","⬛🚗"] },
+    { name:"Kia Sportage",         type:"SUV",       price:29000, fuel:"Hybrid",   usage:"family",              emoji:"🚙", color:"#d35400", views:["🚙","🟠🚙","🚙🟠","⬛🚙"] },
+    { name:"Toyota Highlander",    type:"SUV",       price:38000, fuel:"Hybrid",   usage:"family, long trips",  emoji:"🚐", color:"#2c3e50", views:["🚐","⚫🚐","🚐⚫","⬛🚐"] },
+    { name:"BMW X5",               type:"SUV",       price:60000, fuel:"Petrol",   usage:"luxury, long trips",  emoji:"🏎️", color:"#1a1a1a", views:["🏎️","⚫🏎️","🏎️⚫","🪑🏎️"] },
+    { name:"Ford Explorer",        type:"SUV",       price:36000, fuel:"Petrol",   usage:"family, off-road",    emoji:"🚙", color:"#27ae60", views:["🚙","🟢🚙","🚙🟢","⬛🚙"] },
+    { name:"Toyota Camry",         type:"Sedan",     price:26000, fuel:"Hybrid",   usage:"city, family",        emoji:"🚗", color:"#2980b9", views:["🚗","🔵🚗","🚗🔵","🪑🚗"] },
+    { name:"Honda Accord",         type:"Sedan",     price:28000, fuel:"Hybrid",   usage:"long trips, family",  emoji:"🚗", color:"#c0392b", views:["🚗","🔴🚗","🚗🔴","🪑🚗"] },
+    { name:"BMW 3 Series",         type:"Sedan",     price:44000, fuel:"Petrol",   usage:"city, luxury",        emoji:"🏎️", color:"#1a1a1a", views:["🏎️","⚫🏎️","🏎️⚫","🪑🏎️"] },
+    { name:"Hyundai Sonata",       type:"Sedan",     price:24000, fuel:"Petrol",   usage:"city",                emoji:"🚗", color:"#8e44ad", views:["🚗","🟣🚗","🚗🟣","🪑🚗"] },
+    { name:"Mazda 6",              type:"Sedan",     price:27000, fuel:"Petrol",   usage:"city, long trips",    emoji:"🚗", color:"#e74c3c", views:["🚗","🔴🚗","🚗🔴","🪑🚗"] },
+    { name:"VW Golf",              type:"Hatchback", price:22000, fuel:"Petrol",   usage:"city",                emoji:"🚗", color:"#3498db", views:["🚗","🔵🚗","🚗🔵","🪑🚗"] },
+    { name:"Honda Civic Hatch",    type:"Hatchback", price:23000, fuel:"Petrol",   usage:"city",                emoji:"🚗", color:"#e67e22", views:["🚗","🟠🚗","🚗🟠","🪑🚗"] },
+    { name:"Mazda 3 Hatch",        type:"Hatchback", price:21000, fuel:"Petrol",   usage:"city",                emoji:"🚗", color:"#c0392b", views:["🚗","🔴🚗","🚗🔴","🪑🚗"] },
+    { name:"Toyota Corolla Hatch", type:"Hatchback", price:20000, fuel:"Hybrid",   usage:"city, family",        emoji:"🚗", color:"#2ecc71", views:["🚗","🟢🚗","🚗🟢","🪑🚗"] },
+    { name:"Ford F-150",           type:"Truck",     price:35000, fuel:"Petrol",   usage:"off-road, work",      emoji:"🛻", color:"#34495e", views:["🛻","⚫🛻","🛻⚫","🪑🛻"] },
+    { name:"Chevy Silverado",      type:"Truck",     price:38000, fuel:"Petrol",   usage:"off-road, work",      emoji:"🛻", color:"#c0392b", views:["🛻","🔴🛻","🛻🔴","🪑🛻"] },
+    { name:"Toyota Tacoma",        type:"Truck",     price:31000, fuel:"Petrol",   usage:"off-road",            emoji:"🛻", color:"#27ae60", views:["🛻","🟢🛻","🛻🟢","🪑🛻"] },
+    { name:"Tesla Model Y",        type:"EV",        price:48000, fuel:"Electric", usage:"family, city",        emoji:"⚡", color:"#e74c3c", views:["⚡🚗","🔴⚡","⚡🔴","🪑⚡"] },
+    { name:"Chevy Bolt EV",        type:"EV",        price:27000, fuel:"Electric", usage:"city",                emoji:"⚡", color:"#3498db", views:["⚡🚗","🔵⚡","⚡🔵","🪑⚡"] },
+    { name:"Hyundai Ioniq 6",      type:"EV",        price:39000, fuel:"Electric", usage:"city, long trips",    emoji:"⚡", color:"#9b59b6", views:["⚡🚗","🟣⚡","⚡🟣","🪑⚡"] },
+    { name:"Ford Mustang Mach-E",  type:"EV",        price:44000, fuel:"Electric", usage:"family, city",        emoji:"⚡", color:"#e67e22", views:["⚡🚗","🟠⚡","⚡🟠","🪑⚡"] },
+    { name:"Tesla Model 3",        type:"EV",        price:42000, fuel:"Electric", usage:"city, long trips",    emoji:"⚡", color:"#1a1a1a", views:["⚡🚗","⚫⚡","⚡⚫","🪑⚡"] },
+];
+
+const VIEW_LABELS = ["Front View", "Side View", "Rear View", "Interior"];
+
+// ═══════════════════════════════════════════
+// 360 CAR VIEWER
+// ═══════════════════════════════════════════
+function createCarCard(car) {
+    const id = car.name.replace(/\s+/g, '-').toLowerCase();
+    return `
+    <div class="car-card">
+        <div class="car-viewer" id="viewer-${id}">
+            <div class="view-badge">360°</div>
+            <div class="rotate-hint">← drag →</div>
+            <button class="viewer-btn left" onclick="rotateView('${id}',-1)">&#8592;</button>
+            <div class="car-viewer-inner" id="view-inner-${id}"
+                style="background: radial-gradient(circle at 50% 60%, ${car.color}22, transparent 70%);">
+                <div style="font-size:90px; filter:drop-shadow(0 8px 20px ${car.color}66);">${car.views[0]}</div>
+            </div>
+            <button class="viewer-btn right" onclick="rotateView('${id}',1)">&#8594;</button>
+            <div class="car-view-dots" id="dots-${id}">
+                ${car.views.map((_,i) => `<div class="view-dot ${i===0?'active':''}" id="dot-${id}-${i}"></div>`).join('')}
+            </div>
+            <div class="car-view-label" id="label-${id}">${VIEW_LABELS[0]}</div>
+        </div>
+        <div class="car-info">
+            <div class="car-card-type">${car.type}</div>
+            <div class="car-card-name">${car.name}</div>
+            <div class="car-card-details">
+                <span class="car-tag">${car.fuel}</span>
+                <span class="car-tag">${car.usage}</span>
+            </div>
+            <div class="car-card-price">$${car.price.toLocaleString()}</div>
+        </div>
+    </div>`;
+}
+
+// Track current view index per car
+const viewIndex = {};
+
+function rotateView(id, dir) {
+    const car = CARS.find(c => c.name.replace(/\s+/g,'-').toLowerCase() === id);
+    if (!car) return;
+    if (viewIndex[id] === undefined) viewIndex[id] = 0;
+    viewIndex[id] = (viewIndex[id] + dir + car.views.length) % car.views.length;
+    const idx = viewIndex[id];
+
+    // Update emoji
+    const inner = document.getElementById(`view-inner-${id}`);
+    inner.style.opacity = '0';
+    setTimeout(() => {
+        inner.innerHTML = `<div style="font-size:90px; filter:drop-shadow(0 8px 20px ${car.color}66);">${car.views[idx]}</div>`;
+        inner.style.opacity = '1';
+    }, 150);
+
+    // Update label
+    document.getElementById(`label-${id}`).textContent = VIEW_LABELS[idx];
+
+    // Update dots
+    car.views.forEach((_,i) => {
+        document.getElementById(`dot-${id}-${i}`)?.classList.toggle('active', i === idx);
+    });
+}
+
+// Drag to rotate
+function initDrag(id) {
+    const viewer = document.getElementById(`viewer-${id}`);
+    if (!viewer) return;
+    let startX = 0, dragging = false;
+    viewer.addEventListener('mousedown', e => { startX = e.clientX; dragging = true; });
+    viewer.addEventListener('mousemove', e => {
+        if (!dragging) return;
+        if (e.clientX - startX > 40) { rotateView(id, 1); startX = e.clientX; }
+        if (e.clientX - startX < -40) { rotateView(id, -1); startX = e.clientX; }
+    });
+    viewer.addEventListener('mouseup', () => dragging = false);
+    viewer.addEventListener('mouseleave', () => dragging = false);
+    // Touch
+    viewer.addEventListener('touchstart', e => { startX = e.touches[0].clientX; });
+    viewer.addEventListener('touchmove', e => {
+        const dx = e.touches[0].clientX - startX;
+        if (dx > 40) { rotateView(id, 1); startX = e.touches[0].clientX; }
+        if (dx < -40) { rotateView(id, -1); startX = e.touches[0].clientX; }
+    });
+}
+
+function renderCars(filter = 'all') {
+    const grid = document.getElementById('carsGrid');
+    const list = filter === 'all' ? CARS : CARS.filter(c => c.type.toLowerCase() === filter || (filter==='ev'&&c.type==='EV'));
+    grid.innerHTML = list.map(createCarCard).join('');
+    list.forEach(car => initDrag(car.name.replace(/\s+/g,'-').toLowerCase()));
+}
+
+function filterCars(type, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderCars(type);
+}
+
+renderCars();
+
+// ═══════════════════════════════════════════
+// HUMAN-LIKE CHATBOT — ALEX
+// ═══════════════════════════════════════════
+const state = {
+    step: 'greeting',
+    budget: null,
+    type: null,
+    fuel: null,
+    usage: null,
+    shown: 0,
+    name: null
+};
+
+// Conversation flow steps
+const STEPS = {
+    greeting:  null,
+    ask_name:  null,
+    ask_budget: "What's your budget looking like? Don't worry, we have options for all price ranges — from $20k all the way up to $60k and beyond.",
+    ask_type:  "Got it! Now, what kind of vehicle are you thinking? SUV, Sedan, Hatchback, Truck, or maybe an Electric Vehicle?",
+    ask_fuel:  "Nice! And any preference on fuel type? Petrol, Hybrid, or Electric?",
+    ask_usage: "Perfect. Last question — how will you mainly use it? Like daily city driving, long road trips, family use, or off-road adventures?",
+    recommend: null
+};
+
+const QUICK_CHIPS = {
+    greeting:  ["Just browsing", "Need a family car", "Looking for an EV", "Have a budget in mind"],
+    ask_budget: ["Under $25k", "Around $30k", "Around $40k", "Above $50k"],
+    ask_type:  ["SUV", "Sedan", "Hatchback", "Truck", "Electric (EV)"],
+    ask_fuel:  ["Petrol", "Hybrid", "Electric"],
+    ask_usage: ["City driving", "Family use", "Long road trips", "Off-road"],
+    recommend: ["Show me more", "Book a test drive", "Start over", "Contact us"]
+};
+
+function getTime() {
+    return new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+}
+
+function addMsg(text, role) {
+    const wrap = document.getElementById('chatMessages');
+
+    // Remove typing indicator if exists
+    const typing = document.getElementById('typing-indicator');
+    if (typing) typing.remove();
+
+    const row = document.createElement('div');
+    row.className = `msg-row ${role === 'user' ? 'user' : ''}`;
+
+    const avatar = role === 'user'
+        ? `<div class="msg-avatar user-av">👤</div>`
+        : `<div class="msg-avatar">🧑</div>`;
+
+    row.innerHTML = `
+        ${avatar}
+        <div>
+            <div class="msg ${role}">${text}</div>
+            <div class="msg-time">${getTime()}</div>
+        </div>`;
+
+    wrap.appendChild(row);
+    wrap.scrollTop = wrap.scrollHeight;
+}
+
+function showTyping() {
+    const wrap = document.getElementById('chatMessages');
+    const div = document.createElement('div');
+    div.id = 'typing-indicator';
+    div.className = 'msg-row';
+    div.innerHTML = `<div class="msg-avatar">🧑</div><div class="typing"><span></span><span></span><span></span></div>`;
+    wrap.appendChild(div);
+    wrap.scrollTop = wrap.scrollHeight;
+}
+
+function setChips(stepKey) {
+    const container = document.getElementById('quickReplies');
+    const chips = QUICK_CHIPS[stepKey] || [];
+    container.innerHTML = chips.map(c => `<button class="chip" onclick="chipClick(this)">${c}</button>`).join('');
+}
+
+function chipClick(btn) {
+    const text = btn.textContent;
+    document.getElementById('chatInput').value = text;
+    sendMsg();
+}
+
+function extractBudget(msg) {
+    const kMatch = msg.match(/(\d+)\s*k/i);
+    if (kMatch) return parseInt(kMatch[1]) * 1000;
+    const under = msg.match(/under\s*\$?([\d,]+)/i);
+    if (under) return parseInt(under[1].replace(',',''));
+    const around = msg.match(/around\s*\$?([\d,]+)/i);
+    if (around) return parseInt(around[1].replace(',',''));
+    const plain = msg.match(/\$?([\d,]+)/);
+    if (plain) return parseInt(plain[1].replace(',',''));
+    return null;
+}
+
+function recommend() {
+    let results = CARS.filter(car => {
+        if (state.budget && car.price > state.budget) return false;
+        if (state.type) {
+            if (state.type === 'ev' && car.type !== 'EV') return false;
+            if (state.type !== 'ev' && car.type.toLowerCase() !== state.type) return false;
+        }
+        if (state.fuel && car.fuel.toLowerCase() !== state.fuel) return false;
+        return true;
+    });
+
+    if (!results.length) return "Hmm, I couldn't find an exact match with those filters. Honestly, let me suggest you loosen up the budget a little or try a different type — want me to widen the search?";
+
+    const show = results.slice(state.shown, state.shown + 2);
+    state.shown += 2;
+
+    if (!show.length) return `That's everything I've got matching your preferences! Honestly, these are solid choices. Want to start a new search, or shall I help you book a test drive for any of them?`;
+
+    const name = state.name ? `, ${state.name}` : '';
+    const intro = state.shown === 2
+        ? `Alright${name}! Based on everything you told me, here are my top picks for you:`
+        : `Here are a few more options for you:`;
+
+    const carList = show.map(c =>
+        `<br>🚗 <strong>${c.name}</strong> — ${c.type}, ${c.fuel}, $${c.price.toLocaleString()}<br><span style="color:#888;font-size:12px;">Best for: ${c.usage}</span>`
+    ).join('<br>');
+
+    const opinion = show[0] ? getOpinion(show[0]) : '';
+
+    return `${intro}${carList}<br><br>${opinion}`;
+}
+
+function getOpinion(car) {
+    const opinions = {
+        "SUV": "Personally, SUVs are fantastic if you have a family or love road trips — great space and visibility.",
+        "Sedan": "Sedans are super reliable for daily commuting and long drives — comfortable and fuel-efficient.",
+        "Hatchback": "Hatchbacks are brilliant for city driving — easy to park and surprisingly spacious inside!",
+        "Truck": "Trucks are workhorses — perfect if you need serious hauling power or love off-road adventures.",
+        "EV": "Going electric is a smart move right now — lower running costs and you're helping the environment too! ⚡"
+    };
+    return `<span style="color:#aaa;font-size:13px;">💬 My honest take: ${opinions[car.type] || 'This is a great choice!'}</span>`;
+}
+
+function getBotReply(msg) {
+    const lower = msg.toLowerCase();
+
+    // Global overrides
+    if (/^(hi|hello|hey|hii)\b/.test(lower)) {
+        state.step = 'greeting';
+        return `Hey! Welcome back to AutoElite! 😊 I'm Alex. Are you still looking for that perfect car, or is there something specific I can help you with today?`;
+    }
+    if (/restart|start over|reset|new search/.test(lower)) {
+        Object.assign(state, { step:'greeting', budget:null, type:null, fuel:null, usage:null, shown:0 });
+        setChips('greeting');
+        return `Sure, let's start fresh! 😊 So, what are you looking for today?`;
+    }
+    if (/test drive|book|appointment/.test(lower)) {
+        return `Great idea! 🚗 I'd love to set that up for you. Just call us at <strong>1-800-AUTO-ELITE</strong> or scroll down to our Contact form and we'll get you booked in — usually within 24 hours!`;
+    }
+    if (/contact|email|phone|number/.test(lower)) {
+        return `Sure! You can reach us at:<br>📞 <strong>1-800-AUTO-ELITE</strong><br>✉ <strong>support@autoelite.com</strong><br>📍 123 Motor Drive, Kansas City, MO<br><br>Or just fill out the Contact form at the bottom of this page!`;
+    }
+    if (/more|another|next|show me more/.test(lower) && state.step === 'recommend') {
+        return recommend();
+    }
+    if (/\bhelp\b/.test(lower)) {
+        return `Of course! Just tell me what you're looking for — budget, car type, fuel preference — and I'll find the best match. Or just say something like <em>"I want a family SUV under $35k"</em> and I'll take it from there! 😊`;
+    }
+
+    // Specific car lookup
+    const specificCar = CARS.find(c => lower.includes(c.name.toLowerCase()));
+    if (specificCar) {
+        return `Oh, the <strong>${specificCar.name}</strong> is a great choice! 😍<br><br>
+        It's a ${specificCar.type} with a ${specificCar.fuel} engine, priced at <strong>$${specificCar.price.toLocaleString()}</strong>. It's ideal for ${specificCar.usage}.<br><br>
+        ${getOpinion(specificCar)}<br><br>
+        Want me to find similar cars in your budget, or shall I help you book a test drive?`;
+    }
+
+    // Brand lookup
+    const brandMap = {
+        toyota: ["Toyota RAV4","Toyota Highlander","Toyota Camry","Toyota Corolla Hatch","Toyota Tacoma"],
+        honda: ["Honda CR-V","Honda Accord","Honda Civic Hatch"],
+        bmw: ["BMW X5","BMW 3 Series"],
+        benz: null, mercedes: null,
+        mazda: ["Mazda CX-5","Mazda 6","Mazda 3 Hatch"],
+        hyundai: ["Hyundai Tucson","Hyundai Sonata","Hyundai Ioniq 6"],
+        kia: ["Kia Sportage"],
+        ford: ["Ford Explorer","Ford F-150","Ford Mustang Mach-E"],
+        tesla: ["Tesla Model Y","Tesla Model 3"],
+        chevy: ["Chevy Silverado","Chevy Bolt EV"],
+        chevrolet: ["Chevy Silverado","Chevy Bolt EV"],
+        vw: ["VW Golf"], volkswagen: ["VW Golf"]
+    };
+    for (const [brand, cars] of Object.entries(brandMap)) {
+        if (lower.includes(brand)) {
+            if (!cars) return `Ah, we don't carry ${brand.charAt(0).toUpperCase()+brand.slice(1)} just yet! But honestly, we have some equally great alternatives — Toyota, Honda, BMW, Tesla, and more. Want me to recommend something similar?`;
+            return `We have some great ${brand.charAt(0).toUpperCase()+brand.slice(1)} options! Here's what we carry:<br>${cars.map(c=>`• ${c}`).join('<br>')}<br><br>Want me to filter these by your budget?`;
+        }
+    }
+
+    // ── Conversation flow ──
+    if (state.step === 'greeting' || state.step === 'ask_name') {
+        // Try to extract a name
+        const nameMatch = msg.match(/(?:i'?m|my name is|call me|i am)\s+([a-z]+)/i);
+        if (nameMatch) {
+            state.name = nameMatch[1].charAt(0).toUpperCase() + nameMatch[1].slice(1);
+            state.step = 'ask_budget';
+            setChips('ask_budget');
+            return `Nice to meet you, ${state.name}! 😊 ${STEPS.ask_budget}`;
+        }
+
+        // browsing / exploring
+        if (/browsing|exploring|just looking|not sure/.test(lower)) {
+            state.step = 'ask_budget';
+            setChips('ask_budget');
+            return `No worries at all — that's exactly what I'm here for! Let's figure out what works best for you. ${STEPS.ask_budget}`;
+        }
+
+        // family
+        if (/family|kids|children|spouse/.test(lower)) {
+            state.usage = 'family';
+            state.step = 'ask_budget';
+            setChips('ask_budget');
+            return `Aww, family car — great! Those are always fun to shop for. You'll want something spacious and reliable. ${STEPS.ask_budget}`;
+        }
+
+        // EV interest
+        if (/ev|electric|tesla|charge/.test(lower)) {
+            state.type = 'ev';
+            state.step = 'ask_budget';
+            setChips('ask_budget');
+            return `Love the EV enthusiasm! ⚡ Smart choice for the future. ${STEPS.ask_budget}`;
+        }
+
+        // budget mention
+        const budget = extractBudget(msg);
+        if (budget) {
+            state.budget = budget;
+            state.step = 'ask_type';
+            setChips('ask_type');
+            return `Great, $${budget.toLocaleString()} is a solid budget — plenty of good options there! ${STEPS.ask_type}`;
+        }
+
+        state.step = 'ask_budget';
+        setChips('ask_budget');
+        return `Sounds good! Let's find you the perfect car. ${STEPS.ask_budget}`;
+    }
+
+    if (state.step === 'ask_budget') {
+        const budget = extractBudget(msg);
+        if (budget) {
+            state.budget = budget;
+            state.step = 'ask_type';
+            setChips('ask_type');
+            const reaction = budget < 25000 ? "That's a great budget for a practical car!" :
+                             budget < 40000 ? "Nice budget — lots of great options in that range!" :
+                             "Ooh, nice budget! You'll have some premium choices available.";
+            return `${reaction} 😊 ${STEPS.ask_type}`;
+        }
+        return `Hmm, I didn't quite catch that. Could you tell me your budget as a number? Like $30,000 or just say "30k"?`;
+    }
+
+    if (state.step === 'ask_type') {
+        const typeMap = { suv:'suv', sedan:'sedan', hatch:'hatchback', hatchback:'hatchback', truck:'truck', pickup:'truck', ev:'ev', electric:'ev' };
+        for (const [key, val] of Object.entries(typeMap)) {
+            if (lower.includes(key)) {
+                state.type = val;
+                state.step = 'ask_fuel';
+                setChips('ask_fuel');
+                const reactions = { suv:"Great choice! SUVs are super versatile.", sedan:"Sedans are always a solid, reliable pick!", hatchback:"Hatchbacks — love it! Great for city life.", truck:"Trucks! You must be ready for some serious work or adventure 💪", ev:"EVs — great thinking! Going green is the future ⚡" };
+                return `${reactions[val] || "Good choice!"} ${STEPS.ask_fuel}`;
+            }
+        }
+        return `Sorry, I didn't catch that! Could you pick one: SUV, Sedan, Hatchback, Truck, or EV?`;
+    }
+
+    if (state.step === 'ask_fuel') {
+        const fuelMap = { petrol:'petrol', gas:'petrol', gasoline:'petrol', diesel:'diesel', hybrid:'hybrid', electric:'electric' };
+        for (const [key, val] of Object.entries(fuelMap)) {
+            if (lower.includes(key)) {
+                state.fuel = val;
+                // EV conflict
+                if (state.type === 'ev' && state.fuel === 'petrol') {
+                    return `Hmm, electric cars don't run on petrol! Since you chose EV, I'll set the fuel to Electric automatically. Does that work? 😊`;
+                }
+                state.step = 'ask_usage';
+                setChips('ask_usage');
+                return `Perfect! ${STEPS.ask_usage}`;
+            }
+        }
+        return `Could you tell me the fuel type? Options are Petrol, Hybrid, or Electric.`;
+    }
+
+    if (state.step === 'ask_usage') {
+        const usageMap = { city:'city', commut:'city', family:'family', kids:'family', road:'long trips', trip:'long trips', offroad:'off-road', 'off-road':'off-road', work:'work' };
+        for (const [key, val] of Object.entries(usageMap)) {
+            if (lower.includes(key)) {
+                state.usage = val;
+                state.step = 'recommend';
+                setChips('recommend');
+                return `Perfect, I've got everything I need! Let me pull up the best matches for you... 🔍<br><br>${recommend()}`;
+            }
+        }
+        return `Just to clarify — will you mainly use it for city driving, family trips, long road trips, or off-road?`;
+    }
+
+    if (state.step === 'recommend') {
+        return recommend();
+    }
+
+    // Fallback
+    return `I'm not quite sure I understood that! 😅 Could you tell me more about what you're looking for? Like your budget, car type, or a specific brand?`;
+}
+
+function sendMsg() {
+    const input = document.getElementById('chatInput');
+    const text = input.value.trim();
+    if (!text) return;
+
+    addMsg(text, 'user');
+    input.value = '';
+
+    // Show typing indicator
+    showTyping();
+
+    // Simulate thinking delay
+    const delay = 600 + Math.random() * 600;
+    setTimeout(() => {
+        const reply = getBotReply(text);
+        addMsg(reply, 'bot');
+    }, delay);
+}
+
+// ─── CONTACT FORM ───
+function handleForm(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button[type=submit]');
+    btn.textContent = '✓ Message Sent!';
+    btn.style.background = '#2a9d4e';
+    setTimeout(() => { btn.textContent = 'Send Message'; btn.style.background = ''; e.target.reset(); }, 3000);
+}
+
+// ─── ACTIVE NAV ───
+const sections = document.querySelectorAll('section[id]');
+const links = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (scrollY >= s.offsetTop - 120) current = s.id; });
+    links.forEach(l => { l.classList.toggle('active', l.getAttribute('href') === '#' + current); });
+});
+</script>
+</body>
+</html>
