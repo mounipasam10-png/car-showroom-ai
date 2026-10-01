@@ -7,3 +7,5 @@ __pycache__/
 *.exe
 
 .venv-ragas/
+backend/targets.json
+backend/sqs-policy.json
