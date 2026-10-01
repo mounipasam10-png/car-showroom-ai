@@ -1,0 +1,42 @@
+[
+  {
+    "id": "faq-0",
+    "title": "Financing",
+    "text": "How does financing work? AutoElite offers car loans and financing through partner lenders. Typical loan terms run from 36 to 72 months. Bring photo ID and proof of income, and a finance advisor will prepare a personalized quote with monthly payment, interest rate, and down payment options."
+  },
+  {
+    "id": "faq-1",
+    "title": "Trade-ins",
+    "text": "Can I trade in my old car? Yes. We appraise trade-ins in person in about 20 minutes. The trade-in value can be applied toward your down payment on any vehicle in our showroom."
+  },
+  {
+    "id": "faq-2",
+    "title": "Test drives",
+    "text": "How do I book a test drive? Call 1-800-AUTO-ELITE or email bookings@autoelite.com. Bring a valid driver's license. Test drives usually last 20 to 30 minutes."
+  },
+  {
+    "id": "faq-3",
+    "title": "Warranty",
+    "text": "What warranty comes with a new car? All new vehicles include the manufacturer's warranty. Extended coverage plans are available at purchase; ask a sales advisor for details."
+  },
+  {
+    "id": "faq-4",
+    "title": "EV charging",
+    "text": "How long does it take to charge an electric vehicle EV? A standard home outlet (Level 1) adds roughly 3 to 5 miles of range per hour. A home Level 2 charger adds about 20 to 30 miles per hour, so an overnight charge fills most batteries. DC fast chargers can add 100 or more miles in 20 to 30 minutes, depending on the car."
+  },
+  {
+    "id": "faq-5",
+    "title": "Hybrid vs petrol",
+    "text": "What is the difference between hybrid and petrol cars? A hybrid combines a petrol engine with an electric motor and a small battery. It never needs plugging in, and it improves fuel economy, especially in city driving. Petrol cars usually cost less upfront but use more fuel."
+  },
+  {
+    "id": "faq-6",
+    "title": "EV incentives",
+    "text": "Are there tax credits or incentives for EVs? Eligibility for electric vehicle incentives changes over time and depends on the car and your income. Please check current rules with a tax advisor; our finance team can explain how incentives affect your purchase."
+  },
+  {
+    "id": "faq-7",
+    "title": "Showroom hours",
+    "text": "What are your showroom hours? The AutoElite showroom at 123 Motor Drive, Kansas City, MO is open Monday to Saturday 9am to 7pm and Sunday 11am to 5pm. Hours are sample data for this demo."
+  }
+]

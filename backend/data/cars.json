@@ -1,0 +1,376 @@
+[
+  {
+    "id": "honda-cr-v",
+    "name": "Honda CR-V",
+    "type": "SUV",
+    "price": 30000,
+    "fuel": "petrol",
+    "mpg": 30,
+    "seats": 5,
+    "cargo_cu_ft": 76,
+    "usage": [
+      "family",
+      "city"
+    ],
+    "description": "Roomy compact SUV with a large cargo area and a quiet, comfortable ride. A dependable family choice with strong resale value."
+  },
+  {
+    "id": "toyota-rav4",
+    "name": "Toyota RAV4",
+    "type": "SUV",
+    "price": 32000,
+    "fuel": "hybrid",
+    "mpg": 40,
+    "seats": 5,
+    "cargo_cu_ft": 70,
+    "usage": [
+      "family",
+      "long trips",
+      "city"
+    ],
+    "description": "Hybrid compact SUV with excellent fuel economy and available all-wheel drive. Great for commuting and weekend trips."
+  },
+  {
+    "id": "mazda-cx-5",
+    "name": "Mazda CX-5",
+    "type": "SUV",
+    "price": 28000,
+    "fuel": "petrol",
+    "mpg": 28,
+    "seats": 5,
+    "cargo_cu_ft": 59,
+    "usage": [
+      "city",
+      "family"
+    ],
+    "description": "Sporty handling and a refined interior make this compact SUV feel more premium than its price suggests."
+  },
+  {
+    "id": "hyundai-tucson",
+    "name": "Hyundai Tucson",
+    "type": "SUV",
+    "price": 27000,
+    "fuel": "petrol",
+    "mpg": 28,
+    "seats": 5,
+    "cargo_cu_ft": 74,
+    "usage": [
+      "family",
+      "city"
+    ],
+    "description": "Value-packed compact SUV with bold styling, generous cargo room, and a long warranty."
+  },
+  {
+    "id": "kia-sportage",
+    "name": "Kia Sportage",
+    "type": "SUV",
+    "price": 29000,
+    "fuel": "hybrid",
+    "mpg": 38,
+    "seats": 5,
+    "cargo_cu_ft": 74,
+    "usage": [
+      "family",
+      "city",
+      "long trips"
+    ],
+    "description": "Stylish hybrid SUV with a spacious cabin and an efficient powertrain. Good value for families."
+  },
+  {
+    "id": "toyota-highlander",
+    "name": "Toyota Highlander",
+    "type": "SUV",
+    "price": 38000,
+    "fuel": "hybrid",
+    "mpg": 36,
+    "seats": 8,
+    "cargo_cu_ft": 84,
+    "usage": [
+      "family",
+      "long trips"
+    ],
+    "description": "Three-row hybrid SUV that seats up to eight. Ideal for large families and long road trips."
+  },
+  {
+    "id": "bmw-x5",
+    "name": "BMW X5",
+    "type": "SUV",
+    "price": 60000,
+    "fuel": "petrol",
+    "mpg": 23,
+    "seats": 5,
+    "cargo_cu_ft": 72,
+    "usage": [
+      "long trips"
+    ],
+    "description": "Luxury SUV with powerful engines, a premium cabin, and confident highway manners."
+  },
+  {
+    "id": "ford-explorer",
+    "name": "Ford Explorer",
+    "type": "SUV",
+    "price": 36000,
+    "fuel": "petrol",
+    "mpg": 24,
+    "seats": 7,
+    "cargo_cu_ft": 88,
+    "usage": [
+      "family",
+      "off-road",
+      "long trips"
+    ],
+    "description": "Three-row SUV that seats seven, with strong towing capability and optional four-wheel drive."
+  },
+  {
+    "id": "toyota-camry",
+    "name": "Toyota Camry",
+    "type": "Sedan",
+    "price": 26000,
+    "fuel": "hybrid",
+    "mpg": 51,
+    "seats": 5,
+    "cargo_cu_ft": 15,
+    "usage": [
+      "city",
+      "long trips"
+    ],
+    "description": "Class-leading fuel economy for a midsize sedan. Comfortable and very reliable for commuting and highway miles."
+  },
+  {
+    "id": "honda-accord",
+    "name": "Honda Accord",
+    "type": "Sedan",
+    "price": 28000,
+    "fuel": "hybrid",
+    "mpg": 48,
+    "seats": 5,
+    "cargo_cu_ft": 17,
+    "usage": [
+      "long trips",
+      "family"
+    ],
+    "description": "Spacious, smooth hybrid sedan with a large rear seat and excellent efficiency."
+  },
+  {
+    "id": "bmw-3-series",
+    "name": "BMW 3 Series",
+    "type": "Sedan",
+    "price": 44000,
+    "fuel": "petrol",
+    "mpg": 28,
+    "seats": 5,
+    "cargo_cu_ft": 17,
+    "usage": [
+      "long trips"
+    ],
+    "description": "Sport sedan known for sharp handling and a premium interior. Fun to drive."
+  },
+  {
+    "id": "hyundai-sonata",
+    "name": "Hyundai Sonata",
+    "type": "Sedan",
+    "price": 24000,
+    "fuel": "petrol",
+    "mpg": 32,
+    "seats": 5,
+    "cargo_cu_ft": 16,
+    "usage": [
+      "city",
+      "long trips"
+    ],
+    "description": "Affordable midsize sedan with a roomy cabin, modern tech, and good fuel economy."
+  },
+  {
+    "id": "mazda-6",
+    "name": "Mazda 6",
+    "type": "Sedan",
+    "price": 27000,
+    "fuel": "petrol",
+    "mpg": 29,
+    "seats": 5,
+    "cargo_cu_ft": 15,
+    "usage": [
+      "long trips",
+      "city"
+    ],
+    "description": "Elegant, engaging midsize sedan with a premium-feeling interior."
+  },
+  {
+    "id": "vw-golf",
+    "name": "VW Golf",
+    "type": "Hatchback",
+    "price": 22000,
+    "fuel": "petrol",
+    "mpg": 30,
+    "seats": 5,
+    "cargo_cu_ft": 20,
+    "usage": [
+      "city"
+    ],
+    "description": "Refined, practical hatchback with a solid ride and flexible cargo space. Great for city driving."
+  },
+  {
+    "id": "honda-civic-hatch",
+    "name": "Honda Civic Hatch",
+    "type": "Hatchback",
+    "price": 23000,
+    "fuel": "petrol",
+    "mpg": 35,
+    "seats": 5,
+    "cargo_cu_ft": 24,
+    "usage": [
+      "city",
+      "long trips"
+    ],
+    "description": "Fuel-efficient, fun hatchback with a roomy rear seat and a big cargo opening."
+  },
+  {
+    "id": "mazda-3-hatch",
+    "name": "Mazda 3 Hatch",
+    "type": "Hatchback",
+    "price": 21000,
+    "fuel": "petrol",
+    "mpg": 31,
+    "seats": 5,
+    "cargo_cu_ft": 20,
+    "usage": [
+      "city"
+    ],
+    "description": "Stylish compact hatchback with a premium cabin and agile handling at a low price."
+  },
+  {
+    "id": "toyota-corolla-hatch",
+    "name": "Toyota Corolla Hatch",
+    "type": "Hatchback",
+    "price": 20000,
+    "fuel": "hybrid",
+    "mpg": 50,
+    "seats": 5,
+    "cargo_cu_ft": 18,
+    "usage": [
+      "city"
+    ],
+    "description": "The most affordable hybrid in our lineup, with excellent fuel economy. Ideal for city commuting and tight budgets."
+  },
+  {
+    "id": "ford-f-150",
+    "name": "Ford F-150",
+    "type": "Truck",
+    "price": 35000,
+    "fuel": "petrol",
+    "mpg": 20,
+    "seats": 6,
+    "cargo_cu_ft": 52,
+    "usage": [
+      "work",
+      "off-road",
+      "family"
+    ],
+    "description": "Popular full-size pickup with strong towing and hauling, and a crew cab roomy enough for family use."
+  },
+  {
+    "id": "chevy-silverado",
+    "name": "Chevy Silverado",
+    "type": "Truck",
+    "price": 38000,
+    "fuel": "petrol",
+    "mpg": 19,
+    "seats": 6,
+    "cargo_cu_ft": 60,
+    "usage": [
+      "work",
+      "off-road"
+    ],
+    "description": "Full-size pickup with a big bed, strong towing capacity, and a comfortable cabin for work and long hauls."
+  },
+  {
+    "id": "toyota-tacoma",
+    "name": "Toyota Tacoma",
+    "type": "Truck",
+    "price": 31000,
+    "fuel": "petrol",
+    "mpg": 22,
+    "seats": 5,
+    "cargo_cu_ft": 40,
+    "usage": [
+      "off-road",
+      "work"
+    ],
+    "description": "Midsize pickup that is easier to park than a full-size truck, with great off-road capability and reliability."
+  },
+  {
+    "id": "tesla-model-y",
+    "name": "Tesla Model Y",
+    "type": "EV",
+    "price": 48000,
+    "fuel": "electric",
+    "mpg": 123,
+    "seats": 5,
+    "cargo_cu_ft": 76,
+    "usage": [
+      "family",
+      "city",
+      "long trips"
+    ],
+    "description": "Electric crossover with plenty of cargo room, long range, and access to a large fast-charging network."
+  },
+  {
+    "id": "chevy-bolt-ev",
+    "name": "Chevy Bolt EV",
+    "type": "EV",
+    "price": 27000,
+    "fuel": "electric",
+    "mpg": 120,
+    "seats": 5,
+    "cargo_cu_ft": 57,
+    "usage": [
+      "city"
+    ],
+    "description": "Affordable compact EV, ideal for city commuting and daily errands. The lowest-priced EV in our lineup."
+  },
+  {
+    "id": "hyundai-ioniq-6",
+    "name": "Hyundai Ioniq 6",
+    "type": "EV",
+    "price": 39000,
+    "fuel": "electric",
+    "mpg": 140,
+    "seats": 5,
+    "cargo_cu_ft": 11,
+    "usage": [
+      "long trips",
+      "city"
+    ],
+    "description": "Aerodynamic electric sedan with great range and very fast charging. Efficient for long trips."
+  },
+  {
+    "id": "ford-mustang-mach-e",
+    "name": "Ford Mustang Mach-E",
+    "type": "EV",
+    "price": 44000,
+    "fuel": "electric",
+    "mpg": 100,
+    "seats": 5,
+    "cargo_cu_ft": 29,
+    "usage": [
+      "family",
+      "long trips"
+    ],
+    "description": "Sporty electric crossover with a roomy cabin and strong acceleration."
+  },
+  {
+    "id": "tesla-model-3",
+    "name": "Tesla Model 3",
+    "type": "EV",
+    "price": 42000,
+    "fuel": "electric",
+    "mpg": 132,
+    "seats": 5,
+    "cargo_cu_ft": 20,
+    "usage": [
+      "city",
+      "long trips"
+    ],
+    "description": "Efficient electric sedan with quick acceleration and access to a broad charging network."
+  }
+]
